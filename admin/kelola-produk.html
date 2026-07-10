@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Kelola Produk — Admin Jejak Pahlawan</title>
+<link rel="stylesheet" href="../assets/css/admin.css">
+</head>
+<body class="admin-body">
+<div id="toast" class="toast"></div>
+
+<!-- MODAL TAMBAH/EDIT PRODUK -->
+<div class="modal-overlay" id="modalProduk" style="align-items:flex-start;padding-top:3rem">
+  <div class="modal" style="max-width:600px">
+    <div class="modal-header">
+      <div class="modal-title" id="modalProdukTitle">Tambah Produk Baru</div>
+      <button class="modal-close" onclick="closeModal()"><svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button>
+    </div>
+    <div class="modal-body">
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">Nama Produk</label><input class="form-input" id="pNama" placeholder="Nama produk"></div>
+        <div class="form-group"><label class="form-label">Kode SKU</label><input class="form-input" id="pSku" placeholder="AUTO-GENERATE"></div>
+      </div>
+      <div class="form-group"><label class="form-label">Kategori</label>
+        <select class="form-select" id="pKat"><option>T-Shirts</option><option>Topi</option><option>ToteBag</option><option>Pin</option><option>Buku</option><option>Payung</option></select>
+      </div>
+      <div class="form-row-3">
+        <div class="form-group"><label class="form-label">Harga Beli</label><input class="form-input" id="pHargaBeli" type="number" placeholder="Rp 0"></div>
+        <div class="form-group"><label class="form-label">Harga Jual</label><input class="form-input" id="pHargaJual" type="number" placeholder="Rp 0"></div>
+        <div class="form-group"><label class="form-label">Stok</label><input class="form-input" id="pStok" type="number" placeholder="0"></div>
+      </div>
+      <div class="form-group"><label class="form-label">Upload Gambar</label>
+        <div class="upload-area" onclick="showToast('Pilih file gambar')"><svg viewBox="0 0 24 24"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg><p>Klik untuk pilih gambar atau <span>browse</span></p></div>
+      </div>
+      <div class="form-group"><label class="form-label">Deskripsi</label><textarea class="form-textarea" id="pDeskripsi" placeholder="Deskripsi produk..."></textarea></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="closeModal()">Batal</button>
+      <button class="btn btn-primary" onclick="saveProduk()">Simpan</button>
+    </div>
+  </div>
+</div>
+
+<aside class="admin-sidebar" id="adminSidebar">
+  <div class="admin-sidebar-logo"><div class="admin-sidebar-logo-icon"><svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg></div><div>
+      <div class="admin-sidebar-logo-text">JEJAK<span>PAHLAWAN</span></div>
+      <div class="admin-sidebar-logo-sub">Admin Panel</div>
+    </div></div>
+  <nav class="admin-nav">
+    <div class="admin-nav-section">Menu Utama</div>
+    <a href="dashboard.html" class="admin-nav-item"><svg viewBox="0 0 24 24"><path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"/></svg>Dashboard</a>
+    <div class="admin-nav-section">Kelola</div>
+    <a href="kelola-pengguna.html" class="admin-nav-item"><svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>Kelola Pengguna</a>
+    <a href="kelola-produk.html" class="admin-nav-item active"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.11 0-2 .89-2 2v12c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V6c0-1.11-.89-2-2-2zm0 14H4v-6h16v6zm0-10H4V6h16v2z"/></svg>Kelola Produk</a>
+    <a href="kelola-artikel.html" class="admin-nav-item"><svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>Kelola Artikel</a>
+    <a href="kelola-transaksi.html" class="admin-nav-item"><svg viewBox="0 0 24 24"><path d="M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21c-.07-1.72-1.12-3.3-3.21-3.81V3h-3v2.16c-1.94.42-3.5 1.68-3.5 3.61 0 2.31 1.91 3.46 4.7 4.13 2.5.6 3 1.48 3 2.41 0 .69-.49 1.79-2.7 1.79-2.06 0-2.87-.92-2.98-2.1h-2.2c.12 2.19 1.76 3.42 3.68 3.83V21h3v-2.15c1.95-.37 3.5-1.5 3.5-3.55 0-2.84-2.43-3.81-4.7-4.4z"/></svg>Kelola Transaksi</a>
+  </nav>
+  <div class="admin-sidebar-bottom"><div class="admin-logout" onclick="doLogout()"><svg viewBox="0 0 24 24"><path d="M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.58L17 17l5-5zM4 5h8V3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h8v-2H4V5z"/></svg>Keluar</div></div>
+</aside>
+
+<div class="admin-topbar">
+  <button class="admin-hamburger"><svg viewBox="0 0 24 24"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/></svg></button>
+  <div class="admin-topbar-title">Kelola Produk</div>
+  <div class="admin-topbar-spacer"></div>
+  <div class="admin-topbar-user"><div class="admin-topbar-avatar"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"/></svg></div><span class="admin-topbar-name">Admin</span></div>
+</div>
+
+<main class="admin-main">
+  <div class="kelola-header">
+    <div class="kelola-title">Kelola Produk</div>
+    <button class="btn btn-primary" onclick="openModal()">+ Tambah Produk</button>
+  </div>
+  <div class="table-wrap">
+    <div class="table-toolbar">
+      <div class="search-field"><svg viewBox="0 0 24 24"><path d="M21 21l-4.35-4.35M17 11A6 6 0 1 1 5 11a6 6 0 0 1 12 0z" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg><input type="text" placeholder="Cari produk..." id="srch" oninput="renderTable()" style="width:240px"></div>
+    </div>
+    <div style="overflow-x:auto">
+      <table>
+        <thead><tr><th style="width:44px"></th><th>Nama Produk</th><th>Harga</th><th>Stok</th><th>Kategori</th><th>Aksi</th></tr></thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+    <div class="pagination"><div class="pag-info" id="pagInfo"></div><div class="pag-arrow" onclick="prevP()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg></div><div id="pagBtns" style="display:flex;gap:5px"></div><div class="pag-arrow" onclick="nextP()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></div></div>
+  </div>
+</main>
+
+<script src="../assets/js/mock-data.js"></script>
+<script src="../assets/js/admin.js"></script>
+<script>
+let page=1,perPage=5,editId=null;
+function renderTable(){
+  const q=document.getElementById('srch').value.toLowerCase();
+  const list=DATA.produkList.filter(p=>p.nama.toLowerCase().includes(q));
+  const start=(page-1)*perPage,end=start+perPage,slice=list.slice(start,end);
+  document.getElementById('tbody').innerHTML=slice.map(p=>`
+    <tr>
+      <td>
+        <div class="produk-list-img" style="overflow:hidden;padding:0">
+          <img src="../assets/img/produk/${p.gambar||'profil.png'}" alt="" style="width:44px;height:44px;object-fit:cover;border-radius:var(--radius)" onerror="this.onerror=null;this.src='../assets/img/logo-dll/profil.png'">
+        </div>
+      </td>
+      <td style="font-weight:600">${p.nama}</td>
+      <td style="font-weight:600;color:var(--crimson)">${rupiah(p.harga)}</td>
+      <td><span class="badge ${p.stok<15?'badge-crimson':p.stok<30?'badge-orange':'badge-green'}">${p.stok}</span></td>
+      <td>${p.kategori}</td>
+      <td><div style="display:flex;gap:6px"><button class="action-btn edit" onclick="openEdit(${p.id})">Edit</button><button class="action-btn hapus" onclick="hapus(${p.id})">Hapus</button></div></td>
+    </tr>`).join('');
+  document.getElementById('pagInfo').textContent=`Menampilkan ${start+1}–${Math.min(end,list.length)} dari ${list.length} hasil`;
+  document.getElementById('pagBtns').innerHTML=Array.from({length:Math.min(Math.ceil(list.length/perPage),5)},(_,i)=>`<div class="pag-btn${i+1===page?' active':''}" onclick="goP(${i+1})">${i+1}</div>`).join('');
+}
+function goP(n){page=n;renderTable();}
+function prevP(){if(page>1){page--;renderTable();}}
+function nextP(){page++;renderTable();}
+function openModal(){editId=null;document.getElementById('modalProdukTitle').textContent='Tambah Produk Baru';['pNama','pSku','pHargaBeli','pHargaJual','pStok','pDeskripsi'].forEach(id=>document.getElementById(id).value='');document.getElementById('modalProduk').classList.add('open');}
+function openEdit(id){editId=id;const p=DATA.produkList.find(x=>x.id===id);document.getElementById('modalProdukTitle').textContent='Edit Produk';document.getElementById('pNama').value=p.nama;document.getElementById('pSku').value=p.sku;document.getElementById('pHargaBeli').value=p.hargaBeli;document.getElementById('pHargaJual').value=p.harga;document.getElementById('pStok').value=p.stok;document.getElementById('pKat').value=p.kategori;document.getElementById('pDeskripsi').value=p.deskripsi;document.getElementById('modalProduk').classList.add('open');}
+function closeModal(){document.getElementById('modalProduk').classList.remove('open');}
+function saveProduk(){
+  const nama=document.getElementById('pNama').value.trim();
+  if(!nama){showToast('Nama produk wajib diisi.','error');return;}
+  const harga=parseInt(document.getElementById('pHargaJual').value)||0;
+  const stok=parseInt(document.getElementById('pStok').value)||0;
+  if(editId){const p=DATA.produkList.find(x=>x.id===editId);p.nama=nama;p.harga=harga;p.stok=stok;p.kategori=document.getElementById('pKat').value;p.deskripsi=document.getElementById('pDeskripsi').value;showToast('Produk berhasil diperbarui!','success');}
+  else{DATA.produkList.push({id:Date.now(),nama,harga,hargaBeli:parseInt(document.getElementById('pHargaBeli').value)||0,stok,kategori:document.getElementById('pKat').value,sku:document.getElementById('pSku').value||'AUTO-'+Date.now(),deskripsi:document.getElementById('pDeskripsi').value,warna:['Standar'],ukuran:[],rating:0,ulasan:0,spesifikasi:[]});showToast('Produk berhasil ditambahkan!','success');}
+  closeModal();renderTable();
+}
+function hapus(id){if(confirm('Hapus produk ini?')){DATA.produkList=DATA.produkList.filter(p=>p.id!==id);renderTable();showToast('Produk dihapus.','success');}}
+renderTable();
+</script>
+</body>
+</html>

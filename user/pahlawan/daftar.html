@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Daftar Pahlawan — Jejak Pahlawan</title>
+<link rel="stylesheet" href="../../assets/css/style.css">
+<link rel="stylesheet" href="../../assets/css/pahlawan.css">
+</head>
+<body>
+<div id="toast" class="toast"></div>
+
+<div class="pahlawan-hero">
+  <div class="container">
+    <div class="pahlawan-hero-inner">
+      <div class="pahlawan-hero-text">
+        <div class="pahlawan-hero-label">Dokumentasi Resmi</div>
+        <h1>Daftar Pahlawan</h1>
+        <p class="pahlawan-hero-sub">Taman Makam Pahlawan Kusuma Bangsa Jombang</p>
+      </div>
+      <div class="pahlawan-hero-stats">
+        <div class="hero-stat">
+          <div class="hero-stat-num" id="statTotal">1.029</div>
+          <div class="hero-stat-label">Total Pahlawan</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">1945</div>
+          <div class="hero-stat-label">Tahun Gugur</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">3 Ha</div>
+          <div class="hero-stat-label">Luas Area</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+  <div class="filter-bar">
+    <div class="filter-bar-search">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="text" id="srch" placeholder="Cari nama pahlawan, kesatuan..." oninput="filterP()">
+    </div>
+    <select class="filter-chip" id="filterPangkat" onchange="filterP()">
+      <option value="">Semua Pangkat</option>
+      <option value="Prajurit">Prajurit</option>
+      <option value="Letnan">Letnan</option>
+      <option value="Kapten">Kapten</option>
+      <option value="Mayor">Mayor</option>
+      <option value="Tokoh Agama">Tokoh Agama</option>
+    </select>
+    <div class="view-toggle">
+      <button class="view-btn active" id="btnGrid" onclick="setView('grid')" title="Grid view">
+        <svg viewBox="0 0 24 24"><path d="M3 3h7v7H3zm11 0h7v7h-7zM3 14h7v7H3zm11 0h7v7h-7z"/></svg>
+      </button>
+      <button class="view-btn" id="btnList" onclick="setView('list')" title="List view">
+        <svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="result-info">
+    <div class="result-count" id="resultCount"></div>
+  </div>
+
+  <div id="cardView"></div>
+
+  <div id="listView"></div>
+
+  <div class="ph-pagination">
+    <div class="ph-pag-info" id="pagInfo"></div>
+    <button class="ph-pag-btn" id="btnPrev" onclick="prevP()">
+      <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+    </button>
+    <div id="pagBtns" style="display:flex;gap:6px"></div>
+    <button class="ph-pag-btn" id="btnNext" onclick="nextP()">
+      <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+    </button>
+  </div>
+</div>
+
+<script src="../../assets/js/mock-data.js"></script>
+<script src="../../assets/js/main.js"></script>
+<script src="../../assets/js/pahlawan.js"></script>
+</body>
+</html>

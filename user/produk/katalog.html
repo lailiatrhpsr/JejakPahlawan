@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Katalog Produk — Jejak Pahlawan</title>
+<link rel="stylesheet" href="../../assets/css/style.css">
+</head>
+<body>
+
+<div id="toast" class="toast"></div>
+
+<div class="container page-content">
+  <div style="margin-bottom: 2rem;">
+    <span class="section-label">Merchandise Resmi</span>
+    <h1 class="section-title" style="margin-bottom: 0;">Merchandise JEJAKPAHLAWAN</h1>
+  </div>
+
+ <div class="catalog-search-wrapper">
+    <div class="search-field">
+      <input type="text" placeholder="Cari..." id="srch" oninput="renderProduk()">
+      <svg viewBox="0 0 24 24" stroke-linecap="round"><path d="M21 21l-4.35-4.35M17 11A6 6 0 1 1 5 11a6 6 0 0 1 12 0z"/></svg>
+    </div>
+    
+    <div class="catalog-action-btns">
+      <button class="catalog-action-btn" title="Pesan/Hubungi" onclick="showToast('Fitur pesan segera hadir!')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path><circle cx="8" cy="10" r="1"></circle><circle cx="12" cy="10" r="1"></circle><circle cx="16" cy="10" r="1"></circle></svg>
+      </button>
+      
+      <button class="catalog-action-btn" title="Lihat Keranjang" onclick="window.location.href='../transaksi/keranjang.html'">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="filter-tabs" id="filterTabs" style="margin-bottom: 2rem;"></div>
+
+  <div id="produkContent"></div>
+</div>
+
+<script src="../../assets/js/mock-data.js"></script>
+<script src="../../assets/js/main.js"></script>
+<script>
+let activeFilter = 'Semua';
+
+// Deteksi & proteksi data awal agar tidak memicu crash jika DATA.produkList gagal dimuat
+const daftarProduk = (typeof DATA !== 'undefined' && DATA.produkList) ? DATA.produkList : [];
+const cats = ['Semua', ...new Set(daftarProduk.map(p => p.kategori || 'Merchandise'))];
+
+// Render Kategori Tabs secara aman
+const filterTabsEl = document.getElementById('filterTabs');
+if (filterTabsEl) {
+  filterTabsEl.innerHTML = cats.map(c => `
+    <div class="filter-tab${c === activeFilter ? ' active' : ''}" onclick="setF('${c}')">${c}</div>
+  `).join('');
+}
+
+// Pengaman fungsi rupiah
+if (typeof rupiah !== 'function') {
+  window.rupiah = function(angka) {
+    return 'Rp ' + (angka || 0).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+  };
+}
+
+function setF(c) {
+  activeFilter = c;
+  document.querySelectorAll('.filter-tab').forEach((t, i) => t.classList.toggle('active', cats[i] === c));
+  renderProduk();
+}
+
+function renderProduk() {
+  const inputSearch = document.getElementById('srch');
+  const q = inputSearch ? inputSearch.value.toLowerCase() : '';
+  const contentEl = document.getElementById('produkContent');
+  
+  if (!contentEl) return;
+
+  // Memfilter produk
+  const list = daftarProduk.filter(p => (activeFilter === 'Semua' || p.kategori === activeFilter) && (p.nama || '').toLowerCase().includes(q));
+  
+  // Pengelompokan data seksi
+  const palingDiminati = daftarProduk.filter(p => (p.ulasan || 0) > 10).slice(0, 4);
+  const rekomendasi = daftarProduk.filter(p => (p.ulasan || 0) <= 10);
+
+  let html = '';
+  
+  if (activeFilter === 'Semua' && !q) {
+    html += `
+      <div class="seksi-title-wrapper" style="margin-top: 1.5rem; margin-bottom: 1.25rem;">
+        <h2 style="font-size:18px; font-weight:700; color:var(--navy); margin-bottom: 4px;">🔥 Paling Diminati</h2>
+        <p style="font-size:13px; color:var(--text-muted);">Koleksi pilihan yang paling banyak diulas</p>
+      </div>
+      <div class="produk-grid" style="margin-bottom: 3rem;">
+        ${palingDiminati.map(p => produkCard(p)).join('')}
+      </div>
+      
+      <hr class="divider">
+      
+      <div class="seksi-title-wrapper" style="margin-top: 1.5rem; margin-bottom: 1.25rem;">
+        <h2 style="font-size:18px; font-weight:700; color:var(--navy); margin-bottom: 4px;">✨ Rekomendasi Untukmu</h2>
+        <p style="font-size:13px; color:var(--text-muted);">Souvenir bernilai sejarah tinggi khas Jombang</p>
+      </div>
+      <div class="produk-grid">
+        ${rekomendasi.map(p => produkCard(p)).join('')}
+      </div>`;
+  } else {
+    html += `
+      <div style="font-size:14px; color:var(--text-muted); margin-bottom:1.5rem; font-weight: 500;">
+        Menampilkan ${list.length} produk untuk kategori "${activeFilter}"
+      </div>
+      <div class="produk-grid">
+        ${list.map(p => produkCard(p)).join('')}
+      </div>`;
+      
+    if (list.length === 0) {
+      html = `
+        <div class="empty-state" style="text-align:center; padding:4rem 0; color:var(--text-muted);">
+          <p style="font-size:15px; font-weight:500;">Produk yang kamu cari tidak ditemukan.</p>
+        </div>`;
+    }
+  }
+  
+  contentEl.innerHTML = html;
+}
+
+function produkCard(p) {
+  const ratingBintang = '★'.repeat(p.rating || 5) + '☆'.repeat(5 - (p.rating || 5));
+  const fileGambar = p.gambar || 'default.png';
+  
+  return `
+    <a href="detail.html?id=${p.id}" class="produk-grid-card">
+      <div class="produk-grid-img" style="background:var(--cream-dark); overflow:hidden; position:relative;">
+        <img src="../../assets/img/produk/${fileGambar}" alt="${p.nama}" style="width:100%; height:100%; object-fit:cover;" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'24\' height=\'24\' viewBox=\'0 0 24 24\' fill=\'%231A2744\' opacity=\'0.2\'><path d=\'M12 2L2 22h20L12 2z\'/></svg>'">
+      </div>
+      <div class="produk-grid-body">
+        <span class="produk-grid-tag">${p.kategori || 'Merchandise'}</span>
+        <div class="produk-grid-name">${p.nama}</div>
+        
+        <div class="produk-grid-rating">
+          <span class="stars" style="color:var(--gold);">${ratingBintang}</span>
+          <span class="rating-count" style="color:var(--text-light);">(${p.ulasan || 0})</span>
+        </div>
+        
+        <div class="produk-grid-price-row">
+          <div class="produk-grid-price" style="font-weight:700; color:var(--crimson); font-size:15px;">
+            ${rupiah(p.harga)}
+          </div>
+          <span style="font-size: 11px; color: var(--text-light); background: var(--cream); padding: 2px 6px; border-radius: 4px;">Lihat</span>
+        </div>
+      </div>
+    </a>`;
+}
+
+renderProduk();
+</script>
+</body>
+</html>

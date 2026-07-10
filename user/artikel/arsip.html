@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Artikel — Jejak Pahlawan</title>
+<link rel="stylesheet" href="../../assets/css/style.css">
+</head>
+<body>
+<div id="toast" class="toast"></div>
+<div class="container page-content">
+  <div class="section-label">Berita & Kegiatan</div>
+  <h1 class="section-title">Artikel</h1>
+  <div class="arsip-list" id="arsipList"></div>
+</div>
+
+<script src="../../assets/js/mock-data.js"></script>
+<script src="../../assets/js/main.js"></script>
+<script>
+document.getElementById('arsipList').innerHTML = DATA.artikelList
+  .filter(a => a.status === 'Published')
+  .map(a => {
+    // 1. Cek apakah artikel memiliki wpLink luar atau detail internal
+    const tujuanLink = a.wpLink ? a.wpLink : `detail.html?id=${a.id}`;
+    
+    // 2. Jika ada wpLink, buka di tab baru agar website utama tidak tertutup
+    const targetWindow = a.wpLink ? 'target="_blank" rel="noopener noreferrer"' : '';
+
+    return `
+      <a href="${tujuanLink}" ${targetWindow} class="arsip-item" style="text-decoration:none">
+        <div>
+          <div class="card-tag">Artikel</div>
+          <div class="card-title" style="font-size:15px; margin-bottom:5px">${a.judul}</div>
+          <div class="card-date">${a.tanggal}</div>
+          <div class="card-excerpt">${a.isi[0]}</div>
+        </div>
+        <div class="arsip-item-img" style="overflow:hidden; background:var(--cream-dark);">
+          <img src="../../assets/img/artikel/${a.gambar}" alt="${a.judul}" style="width:100%; height:100%; object-fit:cover;" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'24\' height=\'24\' viewBox=\'0 0 24 24\' fill=\'%231A2744\' opacity=\'0.2\'><path d=\'M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z\'/></svg>'">
+        </div>
+      </a>
+    `;
+  }).join('');
+</script>
+</body>
+</html>

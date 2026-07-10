@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Profil Pengguna — Jejak Pahlawan</title>
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<div id="toast" class="toast"></div>
+<div class="container page-content">
+  <div class="section-label">Akun Saya</div>
+  <h1 class="section-title">Profil Pengguna</h1>
+  <div class="profil-pp-layout">
+    <div class="profil-pp-sidebar">
+      <div class="avatar-wrap"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"/></svg>
+        <div class="avatar-edit-badge"><svg viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg></div>
+      </div>
+      <div class="profil-pp-name" id="ppName">Pengguna</div>
+      <div class="profil-pp-email" id="ppEmail">-</div>
+      <div class="profil-pp-nav">
+        <div class="profil-pp-nav-item active" onclick="switchTab('data')"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"/></svg><span>Data Diri</span></div>
+        <div class="profil-pp-nav-item" onclick="switchTab('pesanan')"><svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg><span>Pesanan</span></div>
+        <div class="profil-pp-nav-item" onclick="switchTab('artilfav')"><svg viewBox="0 0 24 24"><path d="M17 3H7c-1.1 0-1.99.9-1.99 2L5 21l7-3 7 3V5c0-1.1-.9-2-2-2z"/></svg><span>Artikel Favorit</span></div>
+        <div class="profil-pp-nav-item" onclick="switchTab('pahlfav')"><svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg><span>Pahlawan Favorit</span></div>
+        <div class="profil-pp-nav-item" onclick="doLogout()" style="margin-top:8px;color:var(--crimson)"><svg viewBox="0 0 24 24"><path d="M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.58L17 17l5-5zM4 5h8V3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h8v-2H4V5z"/></svg><span>Keluar</span></div>
+      </div>
+    </div>
+    <div class="profil-content-panel">
+      <div class="profil-tab active" id="tab-data">
+        <h3 style="font-size:16px;font-weight:700;color:var(--navy);margin-bottom:4px">Informasi Pribadi</h3>
+        <p style="font-size:13px;color:var(--text-muted);margin-bottom:1.25rem">Perbarui data diri dan informasi akun kamu.</p>
+        <hr class="divider">
+        <div class="form-row">
+          <div class="form-group"><label class="form-label">Nama Depan</label><input class="form-input" id="eNamaD" placeholder="Nama depan"></div>
+          <div class="form-group"><label class="form-label">Nama Belakang</label><input class="form-input" id="eNamaB" placeholder="Nama belakang"></div>
+        </div>
+        <div class="form-group"><label class="form-label">Email</label><input class="form-input" id="eEmail" type="email"></div>
+        <div class="form-group"><label class="form-label">No. Telepon</label><input class="form-input" id="eTelp" type="tel" placeholder="+62..."></div>
+        <hr class="divider">
+        <h3 style="font-size:15px;font-weight:600;color:var(--navy);margin-bottom:10px">Ubah Kata Sandi</h3>
+        <div class="form-group"><label class="form-label">Kata Sandi Lama</label><input class="form-input" type="password" placeholder="Kata sandi lama"></div>
+        <div class="form-row">
+          <div class="form-group"><label class="form-label">Kata Sandi Baru</label><input class="form-input" type="password" placeholder="Minimal 8 karakter"></div>
+          <div class="form-group"><label class="form-label">Konfirmasi</label><input class="form-input" type="password" placeholder="Ulangi kata sandi baru"></div>
+        </div>
+        <button class="btn btn-primary" onclick="showToast('Perubahan berhasil disimpan!','success')">Simpan Perubahan</button>
+      </div>
+      <div class="profil-tab" id="tab-pesanan">
+        <h3 style="font-size:16px;font-weight:700;color:var(--navy);margin-bottom:4px">Riwayat Pesanan</h3>
+        <p style="font-size:13px;color:var(--text-muted);margin-bottom:1.25rem">Daftar semua pesanan yang pernah kamu buat.</p>
+        <hr class="divider">
+        <div class="pesanan-mini-list" id="pesananMiniList"></div>
+        <div style="margin-top:1rem"><a href="transaksi/riwayat.html" class="btn btn-secondary btn-sm">Lihat Semua Pesanan</a></div>
+      </div>
+      <div class="profil-tab" id="tab-artilfav">
+        <h3 style="font-size:16px;font-weight:700;color:var(--navy);margin-bottom:4px">Artikel Favorit</h3>
+        <p style="font-size:13px;color:var(--text-muted);margin-bottom:1.25rem">Artikel yang kamu simpan.</p>
+        <hr class="divider">
+        <div class="favorit-grid" id="artikelFavGrid"></div>
+      </div>
+      <div class="profil-tab" id="tab-pahlfav">
+        <h3 style="font-size:16px;font-weight:700;color:var(--navy);margin-bottom:4px">Pahlawan Favorit</h3>
+        <p style="font-size:13px;color:var(--text-muted);margin-bottom:1.25rem">Daftar pahlawan yang kamu tandai.</p>
+        <hr class="divider">
+        <div class="favorit-grid" id="pahlfavGrid"></div>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="../assets/js/mock-data.js"></script>
+<script src="../assets/js/main.js"></script>
+<script>
+if (!DATA.isLoggedIn) window.location.href='../auth/login.html';
+const u = DATA.currentUser||{};
+const nameParts = (u.nama||'Pengguna').split(' ');
+document.getElementById('ppName').textContent = u.nama||'Pengguna';
+document.getElementById('ppEmail').textContent = u.email||'-';
+document.getElementById('eNamaD').value = nameParts[0]||'';
+document.getElementById('eNamaB').value = nameParts.slice(1).join(' ')||'';
+document.getElementById('eEmail').value = u.email||'';
+function switchTab(t) {
+  document.querySelectorAll('.profil-tab').forEach(el=>el.classList.remove('active'));
+  document.querySelectorAll('.profil-pp-nav-item').forEach(el=>el.classList.remove('active'));
+  document.getElementById('tab-'+t).classList.add('active');
+  const map={data:0,pesanan:1,artilfav:2,pahlfav:3};
+  document.querySelectorAll('.profil-pp-nav-item')[map[t]]?.classList.add('active');
+}
+function doLogout() { logout(); window.location.href='../auth/login.html'; }
+// Pesanan
+document.getElementById('pesananMiniList').innerHTML = DATA.transaksiList.slice(0,3).map(t=>`
+  <div class="pesanan-mini-item">
+    <div class="pesanan-mini-img"><svg viewBox="0 0 24 24" style="width:22px;height:22px;fill:var(--navy);opacity:0.3"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"/></svg></div>
+    <div style="flex:1"><div style="font-size:14px;font-weight:600">${t.id}</div><span class="status status-${(t.statusPesanan||'').toLowerCase()}">${t.statusPesanan}</span><div style="font-size:14px;font-weight:600;color:var(--crimson);margin-top:4px">${rupiah(t.total)}</div></div>
+    <a href="transaksi/detail.html?id=${encodeURIComponent(t.id)}" class="btn btn-secondary btn-sm">Detail</a>
+  </div>`).join('');
+// Artikel favorit
+document.getElementById('artikelFavGrid').innerHTML = DATA.artikelList.slice(0,3).map(a=>`
+  <a href="artikel/detail.html?id=${a.id}" class="favorit-card" style="text-decoration:none">
+    <div class="favorit-card-img"><svg viewBox="0 0 24 24" style="width:24px;height:24px;fill:var(--gold);opacity:0.5"><path d="M14.4 6L14 4H5v17h2v-7h5.6l.4 2h7V6z"/></svg></div>
+    <div class="favorit-card-title">${a.judul}</div>
+  </a>`).join('');
+// Pahlawan favorit
+document.getElementById('pahlfavGrid').innerHTML = DATA.pahlawanList.slice(0,4).map(p=>`
+  <a href="pahlawan/detail.html?no=${p.no}" class="favorit-card" style="text-decoration:none">
+    <div class="favorit-card-img"><svg viewBox="0 0 24 24" style="width:24px;height:24px;fill:var(--gold);opacity:0.5"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg></div>
+    <div class="favorit-card-title">${p.nama}</div>
+  </a>`).join('');
+</script>
+</body>
+</html>

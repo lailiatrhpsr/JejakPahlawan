@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Jejak Pahlawan — Beranda</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div id="toast" class="toast"></div>
+
+<!-- Hero -->
+<div class="hero">
+  <div class="hero-bg">
+    <img src="assets/img/logo-dll/awal.png" alt="Sejarah TMP Jombang">
+  </div>
+  <div class="hero-overlay"></div>
+  <div class="container">
+    <div class="hero-content">
+      <div class="badge badge-navy" style="margin-bottom:12px">Taman Makam Pahlawan Jombang</div>
+      <h1>Abadikan <span>Jejak</span><br>Para Pahlawan</h1>
+      <p>Temukan kisah-kisah inspiratif para pahlawan bangsa dan kenang jasa mereka melalui merchandise eksklusif.</p>
+      <div class="hero-btns">
+        <a class="btn btn-gold btn-lg" href="user/pahlawan/daftar.html">Jelajahi Pahlawan</a>
+        <a class="btn" style="color:white;border:1.5px solid rgba(255,255,255,0.45);background:transparent;font-size:15px;padding:13px 24px" href="user/profil-tmp.html">Tentang TMP</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Sejarah -->
+<div class="sejarah-section">
+  <div class="container">
+    <div class="sejarah-inner">
+      <div class="sejarah-text">
+        <div class="section-label">Tentang Kami</div>
+        <div class="section-title">Sejarah TMP</div>
+        <p>Taman Makam Pahlawan (TMP) Kabupaten Jombang merupakan area pemakaman khusus yang didedikasikan bagi para pejuang, veteran, dan tokoh-tokoh yang berjasa dalam mempertahankan kemerdekaan Indonesia.</p>
+        <p>Di dalam kompleksnya terdapat 1.029 jenazah pahlawan yang dimakamkan, menjadi pengingat nyata perjuangan bangsa.</p>
+        <a href="user/profil-tmp.html" class="btn btn-primary">Pelajari Selengkapnya</a>
+      </div>
+      <div class="sejarah-img">
+        <img src="assets/img/logo-dll/sejarahdash.jpeg" alt="Sejarah TMP Jombang" style="width:100%; height:100%; object-fit:cover;">
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Produk Paling Diminati -->
+<div style="padding:2.5rem 0">
+  <div class="container">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem">
+      <div><div class="section-label">Merchandise</div><div class="section-title" style="margin-bottom:0">Produk Paling Diminati</div></div>
+      <a href="user/produk/katalog.html" class="btn btn-secondary btn-sm">Lihat Semua</a>
+    </div>
+    <div class="produk-scroll" id="landingProduk"></div>
+  </div>
+</div>
+
+<!-- Artikel -->
+<div style="background:var(--white);padding:2.5rem 0">
+  <div class="container">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.25rem">
+      <div><div class="section-label">Berita & Kegiatan</div><div class="section-title" style="margin-bottom:0">Artikel Terbaru</div></div>
+      <a href="user/artikel/arsip.html" class="btn btn-secondary btn-sm">Lihat Semua</a>
+    </div>
+    <div class="artikel-grid-3" id="landingArtikel"></div>
+  </div>
+</div>
+
+<!-- Agenda -->
+<div style="padding:2.5rem 0">
+  <div class="container">
+    <div class="section-label">Jadwal Kegiatan</div>
+    <div class="section-title">Agenda</div>
+    <div class="agenda-list">
+      <div class="agenda-item"><div class="agenda-icon"><svg viewBox="0 0 24 24"><path d="M17 12h-5v5h5v-5zM16 1v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-1V1h-2zm3 18H5V8h14v11z"/></svg></div><div><div class="agenda-title">Apel Hari Pahlawan</div><div class="agenda-date">Senin, 10 November 2025</div></div></div>
+      <div class="agenda-item"><div class="agenda-icon"><svg viewBox="0 0 24 24"><path d="M17 12h-5v5h5v-5zM16 1v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-1V1h-2zm3 18H5V8h14v11z"/></svg></div><div><div class="agenda-title">Renungan Suci Peringatan HUT RI ke-80</div><div class="agenda-date">Sabtu, 16 Agustus 2025</div></div></div>
+      <div class="agenda-item"><div class="agenda-icon"><svg viewBox="0 0 24 24"><path d="M17 12h-5v5h5v-5zM16 1v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-1V1h-2zm3 18H5V8h14v11z"/></svg></div><div><div class="agenda-title">Ziarah HUT ke-80 TNI</div><div class="agenda-date">Senin, 6 Oktober 2025</div></div></div>
+    </div>
+  </div>
+</div>
+
+<script src="assets/js/mock-data.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/cart.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  
+  document.getElementById('landingProduk').innerHTML = DATA.produkList.slice(0,6).map(p => `
+    <a href="user/produk/detail.html?id=${p.id}" class="produk-mini" style="text-decoration:none; color:inherit;">
+      <div class="produk-mini-img" style="background:var(--cream-dark); overflow:hidden;">
+        <img src="assets/img/produk/${p.gambar}" alt="${p.nama}" style="width:100%; height:100%; object-fit:cover;">
+      </div>
+      <div class="produk-mini-body">
+        <div class="produk-mini-name">${p.nama}</div>
+        <div class="produk-mini-price">${rupiah(p.harga)}</div>
+      </div>
+    </a>`).join('');
+
+  document.getElementById('landingArtikel').innerHTML = DATA.artikelList.slice(0,3).map(a => `
+    <a href="user/artikel/detail.html?id=${a.id}" class="artikel-card card" style="text-decoration:none">
+      <div class="card-img-ph" style="background:var(--cream-dark); overflow:hidden; aspect-ratio:3/2;">
+        <img src="assets/img/artikel/${a.gambar}" alt="${a.judul}" style="width:100%; height:100%; object-fit:cover;">
+      </div>
+      <div class="card-body">
+        <div class="card-tag">Artikel</div>
+        <div class="card-title">${a.judul}</div>
+        <div class="card-date">${a.tanggal}</div>
+      </div>
+    </a>`).join('');
+
+});
+</script>
+</body>
+</html>

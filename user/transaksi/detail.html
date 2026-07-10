@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Detail Transaksi — Jejak Pahlawan</title>
+<link rel="stylesheet" href="../../assets/css/style.css">
+</head>
+<body>
+<div id="toast" class="toast"></div>
+<div class="container page-content">
+  <h1 class="section-title">Detail Transaksi</h1>
+  <div class="riwayat-layout">
+    <div class="riwayat-sidebar">
+      <div class="riwayat-sidebar-user">
+        <div class="riwayat-avatar"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"/></svg></div>
+        <div><div class="riwayat-avatar-name" id="sName">Pengguna</div></div>
+      </div>
+      <div class="riwayat-sidebar-nav">
+        <a href="../profil.html" class="riwayat-sidebar-item"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"/></svg>Akun Saya</a>
+        <a href="riwayat.html" class="riwayat-sidebar-item active"><svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>Pesanan Saya</a>
+        <a href="#" class="riwayat-sidebar-item"><svg viewBox="0 0 24 24"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></svg>Notifikasi</a>
+      </div>
+    </div>
+    <div id="detailContent"></div>
+  </div>
+</div>
+<script src="../../assets/js/mock-data.js"></script>
+<script src="../../assets/js/main.js"></script>
+<script>
+if (!DATA.isLoggedIn) window.location.href='../../auth/login.html';
+if (DATA.currentUser) document.getElementById('sName').textContent = DATA.currentUser.nama||'Pengguna';
+const tid = decodeURIComponent(new URLSearchParams(location.search).get('id'));
+const t = DATA.transaksiList.find(x=>x.id===tid);
+if (!t) { document.getElementById('detailContent').innerHTML='<p style="color:var(--text-muted)">Transaksi tidak ditemukan.</p>'; }
+else {
+  document.title = t.id + ' — Jejak Pahlawan';
+  document.getElementById('detailContent').innerHTML = `
+    <div style="flex:1">
+      <a href="riwayat.html" class="back-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>Kembali</a>
+      <div class="transaksi-detail-card">
+        <div class="transaksi-detail-header">
+          <div>
+            <div style="font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:var(--text-muted)">PESANAN ${t.statusPesanan?.toUpperCase()}</div>
+            <div class="order-no">NO. PESANAN: ${t.id}</div>
+          </div>
+          <span class="status status-${(t.statusPesanan||'').toLowerCase()}">${t.statusPesanan}</span>
+        </div>
+        ${t.kurir&&t.kurir!=='-'?`
+        <div class="transaksi-detail-section">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+            <div class="kurir-row" style="flex:1"><div class="kurir-label">Kurir</div><div class="kurir-val">${t.kurir}</div></div>
+          </div>
+          <div class="kurir-row"><div class="kurir-label">No. Resi</div><div class="kurir-val">${t.noResi||'-'}</div></div>
+        </div>`:'' }
+        <div class="transaksi-detail-section">
+          <div style="display:flex;align-items:flex-start;gap:10px">
+            <svg viewBox="0 0 24 24" style="width:18px;height:18px;fill:var(--crimson);flex-shrink:0;margin-top:2px"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+            <div style="font-size:14px;color:var(--text-muted);line-height:1.6">${t.alamat||'Alamat tidak tersedia'}</div>
+          </div>
+        </div>
+        ${(t.items||[]).map(i=>`
+        <div class="transaksi-detail-section" style="display:flex;gap:12px;align-items:center">
+          <div style="width:56px;height:56px;background:var(--cream-dark);border-radius:var(--radius);display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg viewBox="0 0 24 24" style="width:24px;height:24px;fill:var(--navy);opacity:0.3"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"/></svg></div>
+          <div style="flex:1"><div style="font-size:14px;font-weight:600">${i.nama||i.produkId}</div><div style="font-size:12px;color:var(--text-muted)">Warna: ${i.warna}, Ukuran: ${i.ukuran||'-'}</div></div>
+          <div style="font-size:13px;color:var(--text-muted)">x${i.qty}</div>
+          <div style="font-size:14px;font-weight:600">${rupiah(i.harga*i.qty)}</div>
+        </div>`).join('')}
+        <div class="transaksi-detail-section">
+          <h4>Ringkasan Pembayaran</h4>
+          <div class="kurir-row"><div class="kurir-label">Subtotal Produk</div><div class="kurir-val">${rupiah(t.subtotal||0)}</div></div>
+          <div class="kurir-row"><div class="kurir-label">Biaya Pengiriman</div><div class="kurir-val">${rupiah(t.ongkir||0)}</div></div>
+          ${t.potongan?`<div class="kurir-row"><div class="kurir-label">Potongan Pengiriman</div><div class="kurir-val" style="color:var(--green)">- ${rupiah(t.potongan)}</div></div>`:''}
+          <div style="border-top:1px solid var(--border);margin-top:10px;padding-top:10px;display:flex;justify-content:space-between">
+            <div style="font-size:15px;font-weight:700">Total Pembayaran</div>
+            <div style="font-size:15px;font-weight:700;color:var(--crimson)">${rupiah(t.total)}</div>
+          </div>
+        </div>
+        <div class="transaksi-detail-section">
+          <div style="display:flex;align-items:center;gap:8px;background:var(--cream);padding:10px 14px;border-radius:var(--radius)">
+            <svg viewBox="0 0 24 24" style="width:16px;height:16px;fill:var(--text-muted)"><path d="M21 18v1c0 1.1-.9 2-2 2H5c-1.11 0-2-.9-2-2V5c0-1.1.89-2 2-2h14c1.1 0 2 .9 2 2v1h-9c-1.11 0-2 .9-2 2v8c0 1.1.89 2 2 2h9zm-9-2h10V8H12v8zm4-2.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg>
+            <span style="font-size:14px;color:var(--text-muted)">Metode Pembayaran: <strong style="color:var(--text)">${t.metodeBayar||'-'}</strong></span>
+          </div>
+        </div>
+      </div>
+    </div>`;
+}
+</script>
+</body>
+</html>

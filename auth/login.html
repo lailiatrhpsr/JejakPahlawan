@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Masuk — Jejak Pahlawan</title>
+<link rel="stylesheet" href="../assets/css/auth.css">
+</head>
+<body>
+<div id="toast" class="toast"></div>
+<nav><div class="nav-inner">
+  <a class="nav-logo" href="../index.html">
+    <div class="nav-logo-icon"><svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg></div>
+    <span class="nav-brand">JEJAK<span>PAHLAWAN</span></span>
+  </a>
+</div></nav>
+<div class="auth-page">
+  <div class="auth-card">
+    <div class="auth-logo">
+      <div class="auth-logo-icon"><svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg></div>
+      <span class="auth-logo-brand">JEJAK<span>PAHLAWAN</span></span>
+      <span class="auth-logo-sub">Selamat datang kembali</span>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Email <span class="req">*</span></label>
+      <input class="form-input" type="email" id="loginEmail" placeholder="Masukkan email Anda">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Kata Sandi <span class="req">*</span></label>
+      <input class="form-input" type="password" id="loginPass" placeholder="Masukkan kata sandi">
+      <a class="form-hint-link" onclick="showToast('Fitur reset kata sandi segera hadir.')">Lupa Kata Sandi?</a>
+    </div>
+    <button class="auth-submit" onclick="doLogin()">Masuk</button>
+    <div class="auth-footer">Belum punya akun? <a href="register.html">Daftar Sekarang</a></div>
+    <div class="auth-hint">Gunakan email yang mengandung kata <strong>"user"</strong> untuk masuk sebagai Pengguna (contoh: user@mail.com)</div>
+  </div>
+</div>
+<script src="../assets/js/mock-data.js"></script>
+<script>
+function doLogin(){
+  const email=document.getElementById('loginEmail').value.trim();
+  const pass=document.getElementById('loginPass').value;
+  if(!email||!pass){showToast('Mohon isi semua kolom.','error');return;}
+  const isAdmin=email.toLowerCase().includes('admin');
+  login(email,pass,isAdmin);
+  showToast('Berhasil masuk!','success');
+  setTimeout(()=>window.location.href=isAdmin?'../admin/dashboard.html':'../index.html',600);
+}
+document.getElementById('loginPass').addEventListener('keydown',e=>{if(e.key==='Enter')doLogin();});
+</script>
+</body>
+</html>

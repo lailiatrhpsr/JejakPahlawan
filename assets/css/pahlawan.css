@@ -1,0 +1,508 @@
+/* ── HERO BANNER ── */
+.pahlawan-hero {
+  background: linear-gradient(135deg, #172241 0%, #62170f 50%, #061858c9 100%);
+  padding: 3rem 0 2.5rem;
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 2.5rem;
+}
+.pahlawan-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23C9A84C' fill-opacity='0.04'%3E%3Cpath d='M40 0l40 40-40 40L0 40z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+.pahlawan-hero::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--gold), var(--crimson), var(--gold), transparent);
+}
+.pahlawan-hero-inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+.pahlawan-hero-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--gold);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.pahlawan-hero-label::before {
+  content: '';
+  width: 20px;
+  height: 2px;
+  background: var(--gold);
+  border-radius: 2px;
+}
+.pahlawan-hero h1 {
+  font-family: var(--font-sans);
+  font-size: clamp(24px, 4vw, 38px);
+  font-weight: 700;
+  color: #fff;
+  line-height: 1.15;
+  margin-bottom: 10px;
+}
+.pahlawan-hero-sub {
+  font-size: 14px;
+  color: rgba(255,255,255,0.6);
+}
+.pahlawan-hero-stats {
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+.hero-stat {
+  text-align: center;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 12px;
+  padding: 14px 20px;
+  backdrop-filter: blur(4px);
+  min-width: 90px;
+}
+.hero-stat-num {
+  font-family: var(--font-sans);
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--gold);
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.hero-stat-label {
+  font-size: 11px;
+  color: rgba(255,255,255,0.55);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* ── FILTER BAR ── */
+.filter-bar {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 1.5rem;
+}
+.filter-bar-search {
+  flex: 1;
+  min-width: 220px;
+  position: relative;
+}
+.filter-bar-search input {
+  width: 100%;
+  height: 44px;
+  padding: 0 16px 0 44px;
+  border: 1.5px solid var(--border);
+  border-radius: 50px;
+  font-size: 14px;
+  font-family: var(--font-sans);
+  background: var(--white);
+  color: var(--text);
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  box-shadow: var(--shadow-sm);
+}
+.filter-bar-search input:focus {
+  border-color: var(--crimson);
+  box-shadow: 0 0 0 4px rgba(139,26,26,0.07);
+}
+.filter-bar-search svg {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: var(--text-muted);
+  stroke-width: 2;
+}
+.filter-chip {
+  height: 44px;
+  padding: 0 18px;
+  border: 1.5px solid var(--border);
+  border-radius: 50px;
+  font-size: 13px;
+  font-weight: 500;
+  background: var(--white);
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all 0.18s;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  box-shadow: var(--shadow-sm);
+  font-family: var(--font-sans);
+  -webkit-appearance: none;
+  appearance: none;
+}
+.filter-chip:hover { border-color: var(--navy); color: var(--navy); }
+.filter-chip.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+/* ── VIEW TOGGLE ── */
+.view-toggle {
+  display: flex;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--white);
+  box-shadow: var(--shadow-sm);
+}
+.view-btn {
+  width: 44px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  transition: all 0.15s;
+}
+.view-btn:hover { background: var(--cream); color: var(--text); }
+.view-btn.active { background: var(--navy); color: #fff; }
+.view-btn svg { width: 17px; height: 17px; fill: currentColor; }
+
+/* ── RESULT INFO ── */
+.result-info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.25rem;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.result-count {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+.result-count strong { color: var(--text); font-weight: 600; }
+
+/* ── CARD GRID VIEW ── */
+#cardView { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.1rem; }
+#listView { display: none; flex-direction: column; gap: 8px; }
+
+.pahlawan-card {
+  background: var(--white);
+  border: 1px solid var(--border-light);
+  border-radius: 20px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-sm);
+  position: relative;
+}
+.pahlawan-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 14px 32px rgba(15, 24, 48, 0.14);
+}
+
+/* Card header dengan gradient */
+.pahlawan-card-header {
+  height: 180px;
+  position: relative;
+  display: block;
+  overflow: hidden;
+}
+.pahlawan-card-header::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(255,255,255,0.08) 0%, rgba(0,0,0,0.25) 100%);
+  pointer-events: none;
+  z-index: 2;
+}
+.pahlawan-card-header::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23C9A84C' fill-opacity='0.06'%3E%3Cpath d='M20 0l20 20-20 20L0 20z'/%3E%3C/g%3E%3C/svg%3E");
+  z-index: 2;
+  pointer-events: none;
+}
+.pahlawan-card-no {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  font-size: 11px;
+  font-weight: 700;
+  color: rgba(255,255,255,0.95);
+  letter-spacing: 0.05em;
+  z-index: 3;
+  background: rgba(0,0,0,0.4);
+  padding: 5px 8px;
+  border-radius: 999px;
+  backdrop-filter: blur(4px);
+}
+.pahlawan-avatar {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1;
+  overflow: hidden;
+}
+.pahlawan-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  transition: transform 0.2s ease;
+  opacity: 0.7;
+}
+.pahlawan-card:hover .pahlawan-avatar img {
+  transform: scale(1.05);
+  opacity: 0.85;
+}
+.pahlawan-card-body {
+  padding: 1.05rem 1.1rem 1.1rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.pahlawan-card-name {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 7px;
+  line-height: 1.3;
+}
+.pahlawan-card-badges {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.ph-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+}
+.ph-badge-pangkat {
+  background: var(--red-bg);
+  color: var(--crimson);
+  border: 1px solid rgba(139,26,26,0.15);
+}
+.ph-badge-kesatuan {
+  background: rgba(26,39,68,0.07);
+  color: var(--navy);
+  border: 1px solid rgba(26,39,68,0.12);
+}
+.pahlawan-card-preview {
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+  min-height: 56px;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.pahlawan-card-info {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-bottom: 12px;
+}
+.ph-info-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+.ph-info-row svg {
+  width: 13px;
+  height: 13px;
+  fill: var(--gold);
+  flex-shrink: 0;
+}
+.pahlawan-card-footer {
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid var(--border-light);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.makam-tag {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.makam-tag svg { width: 12px; height: 12px; fill: var(--text-muted); }
+.lihat-link {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--crimson);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  transition: gap 0.15s;
+}
+.pahlawan-card:hover .lihat-link { gap: 7px; }
+.lihat-link svg { width: 13px; height: 13px; fill: var(--crimson); }
+
+/* ── LIST VIEW ── */
+.pahlawan-list-item {
+  background: var(--white);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  cursor: pointer;
+  transition: all 0.18s;
+  text-decoration: none;
+  box-shadow: var(--shadow-sm);
+  position: relative;
+  overflow: hidden;
+}
+.pahlawan-list-item::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 3px;
+  background: linear-gradient(180deg, var(--crimson), var(--gold));
+  opacity: 0;
+  transition: opacity 0.18s;
+}
+.pahlawan-list-item:hover { transform: translateX(4px); box-shadow: var(--shadow-md); }
+.pahlawan-list-item:hover::before { opacity: 1; }
+.list-avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+.list-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  opacity: 0.85;
+}
+.list-info { flex: 1; min-width: 0; }
+.list-name { font-size: 15px; font-weight: 700; color: var(--navy); margin-bottom: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.list-bio {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 4px;
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.list-meta { display: flex; gap: 10px; flex-wrap: wrap; }
+.list-meta-item { font-size: 12px; color: var(--text-muted); display: flex; align-items: center; gap: 4px; }
+.list-meta-item svg { width: 12px; height: 12px; fill: var(--crimson); }
+.list-right { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+.list-makam {
+  background: var(--gold-pale);
+  border: 1px solid rgba(201,168,76,0.3);
+  color: #7A5C10;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 20px;
+}
+.list-arrow { width: 30px; height: 30px; border-radius: 8px; background: var(--cream); display: flex; align-items: center; justify-content: center; transition: background 0.15s; }
+.pahlawan-list-item:hover .list-arrow { background: var(--crimson); }
+.list-arrow svg { width: 14px; height: 14px; fill: var(--text-muted); transition: fill 0.15s; }
+.pahlawan-list-item:hover .list-arrow svg { fill: #fff; }
+
+/* ── EMPTY STATE ── */
+.empty-state-ph {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 4rem 2rem;
+  color: var(--text-muted);
+}
+.empty-state-ph svg { width: 56px; height: 56px; fill: var(--border); margin-bottom: 1rem; }
+.empty-state-ph h3 { font-size: 16px; font-weight: 600; color: var(--text); margin-bottom: 6px; }
+.empty-state-ph p { font-size: 14px; }
+
+/* ── PAGINATION ── */
+.ph-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border-light);
+}
+.ph-pag-info { font-size: 13px; color: var(--text-muted); margin-right: auto; }
+.ph-pag-btn {
+  min-width: 36px;
+  height: 36px;
+  border: 1.5px solid var(--border);
+  background: var(--white);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  transition: all 0.18s;
+  padding: 0 8px;
+  color: var(--text);
+  font-family: var(--font-sans);
+  box-shadow: var(--shadow-sm);
+}
+.ph-pag-btn:hover { border-color: var(--crimson); color: var(--crimson); }
+.ph-pag-btn.active {
+  background: linear-gradient(135deg, var(--crimson), var(--crimson-light));
+  color: #fff;
+  border-color: transparent;
+  box-shadow: 0 2px 10px rgba(139,26,26,0.3);
+}
+.ph-pag-btn.disabled { opacity: 0.35; pointer-events: none; }
+.ph-pag-btn svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; }
+
+@media(max-width:768px) {
+  #cardView { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 0.9rem; }
+  .pahlawan-hero-stats { display: none; }
+  .filter-bar { gap: 8px; }
+  .view-toggle { display: none; }
+}
+@media(max-width:480px) {
+  #cardView { grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+  .pahlawan-card-header { height: 140px; }
+}

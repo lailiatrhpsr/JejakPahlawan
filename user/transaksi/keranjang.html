@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Keranjang — Jejak Pahlawan</title>
+<link rel="stylesheet" href="../../assets/css/style.css">
+</head>
+<body>
+<div id="toast" class="toast"></div>
+<div class="container page-content keranjang-page" style="padding-left:18px;padding-right:18px;">
+  <section class="keranjang-hero">
+    <div>
+      <p class="keranjang-eyebrow">Belanja yang nyaman</p>
+      <h1>Keranjang Saya</h1>
+      <p>Semua produk pilihanmu tersusun rapi, siap dibayar dengan nuansa yang lebih modern dan elegan.</p>
+    </div>
+    <div class="keranjang-hero-badges">
+      <span class="hero-badge">⚡ Checkout cepat</span>
+      <span class="hero-badge">🛡 Aman dan terpercaya</span>
+    </div>
+  </section>
+
+  <div class="keranjang-layout">
+    <div class="keranjang-list-panel">
+      <div class="keranjang-panel-head">
+        <div>
+          <h2>Produk yang dipilih</h2>
+          <p>Pastikan barang yang kamu pilih sudah sesuai sebelum lanjut ke pembayaran.</p>
+        </div>
+        <label class="select-all-pill">
+          <input type="checkbox" id="checkAll" onchange="toggleAll(this.checked)">
+          <span>Pilih semua</span>
+        </label>
+      </div>
+      <div class="table-wrap">
+        <div style="overflow-x:auto">
+          <table class="keranjang-table">
+            <thead><tr><th style="width:36px"></th><th>Produk</th><th>Harga</th><th>Kuantitas</th><th>Total Harga</th><th>Aksi</th></tr></thead>
+            <tbody id="keranjangBody"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="keranjang-actions">
+        <a href="../produk/katalog.html" class="btn btn-secondary btn-sm">← Lanjut Belanja</a>
+        <button class="btn btn-primary" onclick="goCheckout()">Checkout</button>
+      </div>
+    </div>
+
+    <aside class="ringkasan-card">
+      <div class="ringkasan-title">Ringkasan Pesanan</div>
+      <div class="ringkasan-pill">Gratis ongkir untuk order tertentu</div>
+      <div class="ringkasan-compact">
+        <div class="ringkasan-row"><span>Subtotal Produk</span><span id="subtotalProduk">Rp 0</span></div>
+        <div class="ringkasan-row"><span>Biaya Pengiriman</span><span id="biayaOngkir">Rp 0</span></div>
+        <div class="ringkasan-row total"><span>Total</span><span id="grandTotal">Rp 0</span></div>
+      </div>
+      <div class="ringkasan-note">Pengiriman standar 2–3 hari kerja. Bisa dibayar dengan transfer, QRIS, atau COD.</div>
+      <button class="btn btn-primary btn-block" onclick="goCheckout()">Beli Sekarang</button>
+      <a href="../produk/katalog.html" class="ringkasan-link">← Lanjut Belanja</a>
+    </aside>
+  </div>
+</div>
+<script src="../../assets/js/mock-data.js"></script>
+<script src="../../assets/js/main.js"></script>
+<script src="../../assets/js/cart.js"></script>
+<script>
+if (!DATA.isLoggedIn) { window.location.href='../../auth/login.html'; }
+renderKeranjang();
+function toggleAll(checked) {
+  DATA.keranjang.forEach(i => i.checked = checked);
+  renderKeranjang();
+}
+function goCheckout() {
+  const checked = DATA.keranjang.filter(i=>i.checked);
+  if (!checked.length) { showToast('Pilih produk terlebih dahulu.','error'); return; }
+  window.location.href = 'pembayaran.html';
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Kelola Transaksi — Admin Jejak Pahlawan</title>
+<link rel="stylesheet" href="../assets/css/admin.css">
+</head>
+<body class="admin-body">
+<div id="toast" class="toast"></div>
+
+<!-- MODAL DETAIL TRANSAKSI -->
+<div class="modal-overlay" id="modalDetail" style="align-items:flex-start;padding-top:2rem">
+  <div class="modal" style="max-width:600px">
+    <div class="modal-header">
+      <div class="modal-title" id="detailTitle">Detail Transaksi</div>
+      <button class="modal-close" onclick="closeModal('modalDetail')"><svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button>
+    </div>
+    <div class="modal-body" id="detailBody"></div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="closeModal('modalDetail')">Tutup</button>
+      <button class="btn btn-primary" onclick="showToast('Mencetak...','success')">Cetak</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL PESANAN MANUAL -->
+<div class="modal-overlay" id="modalManual" style="align-items:flex-start;padding-top:2rem">
+  <div class="modal" style="max-width:660px">
+    <div class="modal-header">
+      <div class="modal-title">Tambah Pesanan Manual</div>
+      <button class="modal-close" onclick="closeModal('modalManual')"><svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button>
+    </div>
+    <div class="modal-body">
+      <div style="font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:0.05em;color:var(--text-muted);margin-bottom:10px">Data Pelanggan</div>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">Nama Pelanggan <span class="req">*</span></label><input class="form-input" id="mNama" placeholder="Nama lengkap"></div>
+        <div class="form-group"><label class="form-label">Email</label><input class="form-input" id="mEmail" type="email" placeholder="email@gmail.com"></div>
+      </div>
+      <div class="form-group"><label class="form-label">Alamat Pengiriman <span class="req">*</span></label><textarea class="form-textarea" id="mAlamat" placeholder="Alamat lengkap..." style="min-height:70px"></textarea></div>
+
+      <hr style="border:none;border-top:1px solid var(--border);margin:1rem 0">
+      <div style="font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:0.05em;color:var(--text-muted);margin-bottom:10px">Item Pesanan</div>
+      <div id="manualItems">
+        <div class="manual-item" style="display:grid;grid-template-columns:1fr 120px 80px 32px;gap:8px;margin-bottom:8px;align-items:end">
+          <div><label class="form-label">Produk</label><select class="form-select mProduk" onchange="updateItemPrice(this)"><option value="">Pilih produk...</option></select></div>
+          <div><label class="form-label">Harga</label><input class="form-input mHarga" type="number" placeholder="0" readonly style="background:var(--cream-dark)"></div>
+          <div><label class="form-label">Qty</label><input class="form-input mQty" type="number" value="1" min="1" oninput="hitungManual()"></div>
+          <button onclick="this.closest('.manual-item').remove();hitungManual()" style="background:none;border:none;cursor:pointer;color:var(--text-muted);padding:8px 0;font-size:18px;line-height:1">×</button>
+        </div>
+      </div>
+      <button class="btn btn-secondary btn-sm" onclick="addManualItem()" style="margin-bottom:1rem">+ Tambah Produk</button>
+
+      <hr style="border:none;border-top:1px solid var(--border);margin:1rem 0">
+      <div style="font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:0.05em;color:var(--text-muted);margin-bottom:10px">Pengiriman & Pembayaran</div>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">Metode Pembayaran</label>
+          <select class="form-select" id="mMetode"><option>Transfer Bank BCA</option><option>Transfer Bank BRI</option><option>E-Wallet Gopay</option><option>E-Wallet OVO</option><option>QRIS</option><option>COD</option></select>
+        </div>
+        <div class="form-group"><label class="form-label">Status Pembayaran</label>
+          <select class="form-select" id="mStatusBayar"><option>Lunas</option><option>Belum Dibayar</option></select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">Kurir</label>
+          <select class="form-select" id="mKurir"><option>J&amp;T Express</option><option>JNE</option><option>SiCepat</option><option>Pos Indonesia</option><option>Ambil Sendiri</option></select>
+        </div>
+        <div class="form-group"><label class="form-label">Ongkir (Rp)</label><input class="form-input" id="mOngkir" type="number" value="2000" oninput="hitungManual()"></div>
+      </div>
+
+      <div style="background:var(--cream);border-radius:var(--radius);padding:1rem;margin-top:0.5rem">
+        <div style="display:flex;justify-content:space-between;font-size:14px;color:var(--text-muted);margin-bottom:6px"><span>Subtotal</span><span id="mSubtotal">Rp 0</span></div>
+        <div style="display:flex;justify-content:space-between;font-size:14px;color:var(--text-muted);margin-bottom:6px"><span>Ongkir</span><span id="mOngkirLabel">Rp 0</span></div>
+        <div style="display:flex;justify-content:space-between;font-size:15px;font-weight:700;color:var(--text);padding-top:8px;border-top:1px solid var(--border)"><span>Total</span><span id="mTotal" style="color:var(--crimson)">Rp 0</span></div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="closeModal('modalManual')">Batal</button>
+      <button class="btn btn-primary" onclick="saveManual()">Buat Pesanan</button>
+    </div>
+  </div>
+</div>
+
+<!-- SIDEBAR -->
+<aside class="admin-sidebar" id="adminSidebar">
+  <div class="admin-sidebar-logo"><div class="admin-sidebar-logo-icon"><svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg></div><div>
+      <div class="admin-sidebar-logo-text">JEJAK<span>PAHLAWAN</span></div>
+      <div class="admin-sidebar-logo-sub">Admin Panel</div>
+    </div></div>
+  <nav class="admin-nav">
+    <div class="admin-nav-section">Menu Utama</div>
+    <a href="dashboard.html" class="admin-nav-item"><svg viewBox="0 0 24 24"><path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"/></svg>Dashboard</a>
+    <div class="admin-nav-section">Kelola</div>
+    <a href="kelola-pengguna.html" class="admin-nav-item"><svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>Kelola Pengguna</a>
+    <a href="kelola-produk.html" class="admin-nav-item"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.11 0-2 .89-2 2v12c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V6c0-1.11-.89-2-2-2zm0 14H4v-6h16v6zm0-10H4V6h16v2z"/></svg>Kelola Produk</a>
+    <a href="kelola-artikel.html" class="admin-nav-item"><svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>Kelola Artikel</a>
+    <a href="kelola-transaksi.html" class="admin-nav-item active"><svg viewBox="0 0 24 24"><path d="M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21c-.07-1.72-1.12-3.3-3.21-3.81V3h-3v2.16c-1.94.42-3.5 1.68-3.5 3.61 0 2.31 1.91 3.46 4.7 4.13 2.5.6 3 1.48 3 2.41 0 .69-.49 1.79-2.7 1.79-2.06 0-2.87-.92-2.98-2.1h-2.2c.12 2.19 1.76 3.42 3.68 3.83V21h3v-2.15c1.95-.37 3.5-1.5 3.5-3.55 0-2.84-2.43-3.81-4.7-4.4z"/></svg>Kelola Transaksi</a>
+  </nav>
+  <div class="admin-sidebar-bottom"><div class="admin-logout" onclick="doLogout()"><svg viewBox="0 0 24 24"><path d="M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.58L17 17l5-5zM4 5h8V3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h8v-2H4V5z"/></svg>Keluar</div></div>
+</aside>
+
+<div class="admin-topbar">
+  <button class="admin-hamburger"><svg viewBox="0 0 24 24"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/></svg></button>
+  <div class="admin-topbar-title">Kelola Transaksi</div>
+  <div class="admin-topbar-spacer"></div>
+  <div class="admin-topbar-user"><div class="admin-topbar-avatar"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"/></svg></div><span class="admin-topbar-name">Admin</span></div>
+</div>
+
+<main class="admin-main">
+  <div class="kelola-header">
+    <div class="kelola-title">Kelola Pesanan</div>
+    <button class="btn btn-primary" onclick="openManual()">+ Tambah Pesanan Manual</button>
+  </div>
+
+  <div class="table-wrap">
+    <div class="transaksi-stat-tabs" id="statTabs">
+      <div class="transaksi-stat-tab active" onclick="setTab('semua',this)">Semua <span class="transaksi-stat-count" id="cnt-semua">0</span></div>
+      <div class="transaksi-stat-tab" onclick="setTab('belum',this)">Belum Bayar <span class="transaksi-stat-count" id="cnt-belum">0</span></div>
+      <div class="transaksi-stat-tab" onclick="setTab('dikemas',this)">Perlu Dikirim <span class="transaksi-stat-count" id="cnt-dikemas">0</span></div>
+      <div class="transaksi-stat-tab" onclick="setTab('dikirim',this)">Dikirim <span class="transaksi-stat-count" id="cnt-dikirim">0</span></div>
+      <div class="transaksi-stat-tab" onclick="setTab('selesai',this)">Selesai <span class="transaksi-stat-count" id="cnt-selesai">0</span></div>
+      <div class="transaksi-stat-tab" onclick="setTab('dibatalkan',this)">Dibatalkan <span class="transaksi-stat-count" id="cnt-dibatalkan">0</span></div>
+    </div>
+
+    <div class="table-toolbar" style="padding:0.75rem 1.25rem">
+      <div class="search-field"><svg viewBox="0 0 24 24"><path d="M21 21l-4.35-4.35M17 11A6 6 0 1 1 5 11a6 6 0 0 1 12 0z" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg><input type="text" placeholder="Cari order ID / pelanggan..." id="srch" oninput="renderTable()" style="width:280px"></div>
+      <select class="filter-select" id="fBulan" onchange="renderTable()">
+        <option value="">Semua Bulan</option>
+        <option>Januari</option><option>Februari</option><option>Maret</option><option>April</option>
+        <option>Mei</option><option>Juni</option><option>Juli</option><option>Agustus</option>
+        <option>September</option><option>Oktober</option><option>November</option><option>Desember</option>
+      </select>
+    </div>
+
+    <div style="overflow-x:auto">
+      <table>
+        <thead>
+          <tr>
+            <th>Order ID</th>
+            <th>Pelanggan</th>
+            <th>Total Belanja</th>
+            <th>Status Bayar</th>
+            <th>Status Pesanan</th>
+            <th>Aksi</th>
+          </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+    <div class="pagination">
+      <div class="pag-info" id="pagInfo"></div>
+      <div class="pag-arrow" onclick="prevP()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg></div>
+      <div id="pagBtns" style="display:flex;gap:5px"></div>
+      <div class="pag-arrow" onclick="nextP()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></div>
+    </div>
+  </div>
+</main>
+
+<script src="../assets/js/mock-data.js"></script>
+<script src="../assets/js/admin.js"></script>
+<script>
+
+let page=1, perPage=5, activeTab='semua';
+const tabFilter={semua:null,belum:'Menunggu',dikemas:'Dikemas',dikirim:'Dikirim',selesai:'Selesai',dibatalkan:'Dibatalkan'};
+
+function updateCounts(){
+  document.getElementById('cnt-semua').textContent=DATA.transaksiList.length;
+  document.getElementById('cnt-belum').textContent=DATA.transaksiList.filter(t=>t.statusPesanan==='Menunggu').length;
+  document.getElementById('cnt-dikemas').textContent=DATA.transaksiList.filter(t=>t.statusPesanan==='Dikemas').length;
+  document.getElementById('cnt-dikirim').textContent=DATA.transaksiList.filter(t=>t.statusPesanan==='Dikirim').length;
+  document.getElementById('cnt-selesai').textContent=DATA.transaksiList.filter(t=>t.statusPesanan==='Selesai').length;
+  document.getElementById('cnt-dibatalkan').textContent=DATA.transaksiList.filter(t=>t.statusPesanan==='Dibatalkan').length;
+}
+
+function setTab(tab,el){
+  activeTab=tab;
+  document.querySelectorAll('.transaksi-stat-tab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+  page=1;
+  renderTable();
+}
+
+function renderTable(){
+  const q=document.getElementById('srch').value.toLowerCase();
+  const filter=tabFilter[activeTab];
+  let list=DATA.transaksiList.filter(t=>{
+    const matchQ=!q||t.id.toLowerCase().includes(q)||t.pelanggan.toLowerCase().includes(q);
+    const matchTab=!filter||t.statusPesanan===filter;
+    return matchQ&&matchTab;
+  });
+  const start=(page-1)*perPage,end=start+perPage,slice=list.slice(start,end);
+  document.getElementById('tbody').innerHTML=slice.length?slice.map(t=>`
+    <tr>
+      <td style="font-weight:700;color:var(--navy)">${t.id}</td>
+      <td>
+        <div style="font-weight:600;font-size:14px">${t.pelanggan}</div>
+        <div style="font-size:12px;color:var(--text-muted)">${t.tanggal}</div>
+      </td>
+      <td style="font-weight:700;color:var(--crimson)">${rupiah(t.total)}</td>
+      <td><span class="status ${t.statusBayar==='Lunas'?'status-lunas':'status-belum-dibayar'}">${t.statusBayar}</span></td>
+      <td>
+        <select class="filter-select" style="font-size:12px;padding:4px 8px" onchange="updateStatus('${t.id}',this.value)">
+          ${['Menunggu','Dikemas','Dikirim','Selesai','Dibatalkan'].map(s=>`<option ${t.statusPesanan===s?'selected':''}>${s}</option>`).join('')}
+        </select>
+      </td>
+      <td>
+        <div style="display:flex;gap:6px">
+          <button class="action-btn detail" onclick="showDetail('${t.id}')">Detail</button>
+          <button class="action-btn edit" onclick="showToast('Mencetak...','success')">Cetak</button>
+        </div>
+      </td>
+    </tr>`).join('')
+  :`<tr><td colspan="6" style="text-align:center;padding:2.5rem;color:var(--text-muted)">Tidak ada pesanan ditemukan.</td></tr>`;
+  document.getElementById('pagInfo').textContent=`Menampilkan ${Math.min(start+1,list.length)}–${Math.min(end,list.length)} dari ${list.length} hasil`;
+  const total=Math.ceil(list.length/perPage)||1;
+  document.getElementById('pagBtns').innerHTML=Array.from({length:Math.min(total,7)},(_,i)=>`<div class="pag-btn${i+1===page?' active':''}" onclick="goP(${i+1})">${i+1}</div>`).join('');
+  updateCounts();
+}
+
+function goP(n){page=n;renderTable();}
+function prevP(){if(page>1){page--;renderTable();}}
+function nextP(){const total=Math.ceil(DATA.transaksiList.length/perPage);if(page<total){page++;renderTable();}}
+
+function updateStatus(id,val){
+  const t=DATA.transaksiList.find(x=>x.id===id);
+  if(t){t.statusPesanan=val;showToast('Status pesanan diperbarui!','success');updateCounts();}
+}
+
+function showDetail(id){
+  const t=DATA.transaksiList.find(x=>x.id===id);
+  if(!t)return;
+  document.getElementById('detailTitle').textContent='Detail — '+t.id;
+  document.getElementById('detailBody').innerHTML=`
+    <div style="display:flex;gap:10px;margin-bottom:1rem;flex-wrap:wrap">
+      <span class="status ${t.statusBayar==='Lunas'?'status-lunas':'status-belum-dibayar'}">${t.statusBayar}</span>
+      <span class="status status-${(t.statusPesanan||'').toLowerCase()}">${t.statusPesanan}</span>
+    </div>
+    <div style="background:var(--cream);border-radius:var(--radius);padding:12px 14px;margin-bottom:1rem">
+      <div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:var(--text-muted);margin-bottom:8px">Pelanggan</div>
+      <div style="font-weight:600">${t.pelanggan}</div>
+      <div style="font-size:13px;color:var(--text-muted)">${t.email||'-'}</div>
+      <div style="font-size:13px;color:var(--text-muted);margin-top:4px">${t.alamat||'Alamat belum tersedia'}</div>
+    </div>
+    ${(t.kurir&&t.kurir!=='-')?`
+    <div style="display:flex;justify-content:space-between;background:var(--cream);border-radius:var(--radius);padding:12px 14px;margin-bottom:1rem">
+      <div><div style="font-size:12px;color:var(--text-muted)">Kurir</div><div style="font-weight:600">${t.kurir}</div></div>
+      <div style="text-align:right"><div style="font-size:12px;color:var(--text-muted)">No. Resi</div><div style="font-weight:600">${t.noResi||'-'}</div></div>
+    </div>`:''}
+    <div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:var(--text-muted);margin-bottom:8px">Item Pesanan</div>
+    ${(t.items||[]).map(i=>`
+    <div style="display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--border)">
+      <div style="width:48px;height:48px;background:var(--cream-dark);border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg viewBox="0 0 24 24" style="width:20px;height:20px;fill:var(--navy);opacity:0.3"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"/></svg></div>
+      <div style="flex:1"><div style="font-weight:600;font-size:14px">${i.nama||'-'}</div><div style="font-size:12px;color:var(--text-muted)">Warna: ${i.warna}, Ukuran: ${i.ukuran||'-'}</div></div>
+      <div style="font-size:13px;color:var(--text-muted)">x${i.qty}</div>
+      <div style="font-weight:700;font-size:14px">${rupiah(i.harga*i.qty)}</div>
+    </div>`).join('')}
+    <div style="margin-top:1rem;background:var(--cream);border-radius:var(--radius);padding:12px 14px">
+      <div style="display:flex;justify-content:space-between;font-size:13px;color:var(--text-muted);margin-bottom:6px"><span>Subtotal</span><span>${rupiah(t.subtotal||0)}</span></div>
+      <div style="display:flex;justify-content:space-between;font-size:13px;color:var(--text-muted);margin-bottom:6px"><span>Ongkir</span><span>${rupiah(t.ongkir||0)}</span></div>
+      ${t.potongan?`<div style="display:flex;justify-content:space-between;font-size:13px;color:var(--green);margin-bottom:6px"><span>Potongan</span><span>- ${rupiah(t.potongan)}</span></div>`:''}
+      <div style="display:flex;justify-content:space-between;font-size:15px;font-weight:700;color:var(--text);border-top:1px solid var(--border);padding-top:8px;margin-top:4px"><span>Total</span><span style="color:var(--crimson)">${rupiah(t.total)}</span></div>
+    </div>
+    <div style="margin-top:10px;display:flex;align-items:center;gap:8px;background:var(--cream);border-radius:var(--radius);padding:10px 12px">
+      <svg viewBox="0 0 24 24" style="width:16px;height:16px;fill:var(--text-muted)"><path d="M21 18v1c0 1.1-.9 2-2 2H5c-1.11 0-2-.9-2-2V5c0-1.1.89-2 2-2h14c1.1 0 2 .9 2 2v1h-9c-1.11 0-2 .9-2 2v8c0 1.1.89 2 2 2h9z"/></svg>
+      <span style="font-size:13px;color:var(--text-muted)">Metode: <strong style="color:var(--text)">${t.metodeBayar||'-'}</strong></span>
+    </div>`;
+  document.getElementById('modalDetail').classList.add('open');
+}
+
+// ===== PESANAN MANUAL =====
+function openManual(){
+  document.getElementById('mNama').value='';
+  document.getElementById('mEmail').value='';
+  document.getElementById('mAlamat').value='';
+  document.getElementById('mOngkir').value='2000';
+  // reset items ke 1
+  document.getElementById('manualItems').innerHTML='';
+  addManualItem();
+  hitungManual();
+  document.getElementById('modalManual').classList.add('open');
+}
+
+function addManualItem(){
+  const div=document.createElement('div');
+  div.className='manual-item';
+  div.style.cssText='display:grid;grid-template-columns:1fr 120px 80px 32px;gap:8px;margin-bottom:8px;align-items:end';
+  div.innerHTML=`
+    <div><label class="form-label">Produk</label>
+      <select class="form-select mProduk" onchange="updateItemPrice(this)">
+        <option value="">Pilih produk...</option>
+        ${DATA.produkList.map(p=>`<option value="${p.id}" data-harga="${p.harga}">${p.nama}</option>`).join('')}
+      </select>
+    </div>
+    <div><label class="form-label">Harga</label><input class="form-input mHarga" type="number" placeholder="0" readonly style="background:var(--cream-dark)"></div>
+    <div><label class="form-label">Qty</label><input class="form-input mQty" type="number" value="1" min="1" oninput="hitungManual()"></div>
+    <button onclick="this.closest('.manual-item').remove();hitungManual()" style="background:none;border:none;cursor:pointer;color:var(--crimson);padding:8px 0;font-size:20px;line-height:1;margin-top:16px">×</button>`;
+  document.getElementById('manualItems').appendChild(div);
+}
+
+function updateItemPrice(sel){
+  const opt=sel.options[sel.selectedIndex];
+  const harga=parseInt(opt.getAttribute('data-harga'))||0;
+  sel.closest('.manual-item').querySelector('.mHarga').value=harga;
+  hitungManual();
+}
+
+function hitungManual(){
+  let sub=0;
+  document.querySelectorAll('.manual-item').forEach(item=>{
+    const h=parseInt(item.querySelector('.mHarga').value)||0;
+    const q=parseInt(item.querySelector('.mQty').value)||1;
+    sub+=h*q;
+  });
+  const ongkir=parseInt(document.getElementById('mOngkir').value)||0;
+  document.getElementById('mSubtotal').textContent=rupiah(sub);
+  document.getElementById('mOngkirLabel').textContent=rupiah(ongkir);
+  document.getElementById('mTotal').textContent=rupiah(sub+ongkir);
+}
+
+function saveManual(){
+  const nama=document.getElementById('mNama').value.trim();
+  const alamat=document.getElementById('mAlamat').value.trim();
+  if(!nama||!alamat){showToast('Nama pelanggan dan alamat wajib diisi.','error');return;}
+  const items=[];
+  let sub=0;
+  let valid=true;
+  document.querySelectorAll('.manual-item').forEach(item=>{
+    const sel=item.querySelector('.mProduk');
+    const harga=parseInt(item.querySelector('.mHarga').value)||0;
+    const qty=parseInt(item.querySelector('.mQty').value)||1;
+    if(!sel.value){valid=false;return;}
+    const p=DATA.produkList.find(x=>x.id===parseInt(sel.value));
+    if(p){items.push({produkId:p.id,nama:p.nama,warna:p.warna[0]||'-',ukuran:p.ukuran[0]||'-',harga,qty});sub+=harga*qty;}
+  });
+  if(!valid||!items.length){showToast('Pilih minimal satu produk.','error');return;}
+  const ongkir=parseInt(document.getElementById('mOngkir').value)||0;
+  const newOrder={
+    id:'ORD-'+(Date.now().toString().slice(-7)),
+    pelanggan:nama,
+    email:document.getElementById('mEmail').value,
+    tanggal:new Date().toLocaleDateString('id-ID',{day:'2-digit',month:'2-digit',year:'numeric'})+' '+new Date().toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'})+' WIB',
+    total:sub+ongkir,
+    statusBayar:document.getElementById('mStatusBayar').value,
+    statusPesanan:'Dikemas',
+    metodeBayar:document.getElementById('mMetode').value,
+    kurir:document.getElementById('mKurir').value,
+    noResi:'-',
+    alamat:nama+' — '+alamat,
+    items,subtotal:sub,ongkir,potongan:0
+  };
+  DATA.transaksiList.unshift(newOrder);
+  closeModal('modalManual');
+  renderTable();
+  showToast('Pesanan manual berhasil dibuat!','success');
+}
+
+function closeModal(id){document.getElementById(id).classList.remove('open');}
+
+// populate produk options on load
+document.addEventListener('DOMContentLoaded',()=>{
+  // populate first item
+  const sel=document.querySelector('.mProduk');
+  if(sel){
+    sel.innerHTML='<option value="">Pilih produk...</option>'+DATA.produkList.map(p=>`<option value="${p.id}" data-harga="${p.harga}">${p.nama}</option>`).join('');
+  }
+  renderTable();
+});
+</script>
+</body>
+</html>

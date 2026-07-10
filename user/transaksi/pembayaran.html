@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Pembayaran — Jejak Pahlawan</title>
+<link rel="stylesheet" href="../../assets/css/style.css">
+</head>
+<body>
+<div id="toast" class="toast"></div>
+
+<!-- MODAL TAMBAH ALAMAT -->
+<div class="modal-overlay" id="modalAlamat">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">Tambah Alamat</div>
+      <button class="modal-close" onclick="closeModal()"><svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button>
+    </div>
+    <div class="modal-body">
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">Nama Penerima <span class="req">*</span></label><input class="form-input" id="aNama" placeholder="Lailia" value="Lailia"></div>
+        <div class="form-group"><label class="form-label">Nomor Telepon <span class="req">*</span></label><input class="form-input" id="aTelp" placeholder="08134567657" value="086785679803"></div>
+      </div>
+      <div class="form-group"><label class="form-label">Alamat <span class="req">*</span></label><input class="form-input" id="aAlamat" placeholder="Jl. ..." value="Jl. Paritan Sanggar No.4 RT/RW 08/10"></div>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">Negara <span class="req">*</span></label>
+          <select class="form-select" id="aNegara"><option>Indonesia</option></select>
+        </div>
+        <div class="form-group"><label class="form-label">Provinsi <span class="req">*</span></label>
+          <select class="form-select" id="aProvinsi"><option>Jawa Timur</option><option>Jawa Barat</option><option>Jawa Tengah</option><option>DKI Jakarta</option></select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">Kabupaten/Kota <span class="req">*</span></label>
+          <select class="form-select" id="aKota"><option>Jombang</option><option>Surabaya</option><option>Malang</option></select>
+        </div>
+        <div class="form-group"><label class="form-label">Kecamatan <span class="req">*</span></label>
+          <select class="form-select" id="aKec"><option>Jombang</option><option>Diwek</option><option>Mojoagung</option></select>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="closeModal()">Batal</button>
+      <button class="btn btn-primary" onclick="saveAlamat()">Simpan</button>
+    </div>
+  </div>
+</div>
+
+<div class="container page-content">
+  <div class="pembayaran-card">
+    <div class="pembayaran-header">
+      <a href="keranjang.html" class="back-btn" style="margin:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg></a>
+      <h1>Ringkasan Pesanan</h1>
+    </div>
+
+    <!-- Alamat -->
+    <div class="alamat-row" id="alamatRow" onclick="openModal()">
+      <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+      <div id="alamatText" style="font-size:14px;color:var(--crimson);font-weight:500">Tambah Alamat</div>
+    </div>
+
+    <!-- Produk -->
+    <table style="width:100%;border-collapse:collapse;font-size:14px;margin-bottom:1.5rem">
+      <thead><tr style="background:var(--cream)"><th style="padding:10px 12px;text-align:left;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:0.04em;color:var(--text-muted);border-bottom:1px solid var(--border)">Produk</th><th style="padding:10px 12px;text-align:left;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:0.04em;color:var(--text-muted);border-bottom:1px solid var(--border)">Harga</th><th style="padding:10px 12px;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:0.04em;color:var(--text-muted);border-bottom:1px solid var(--border)">Kuantitas</th><th style="padding:10px 12px;text-align:left;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:0.04em;color:var(--text-muted);border-bottom:1px solid var(--border)">Total Harga</th><th style="padding:10px 12px;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:0.04em;color:var(--text-muted);border-bottom:1px solid var(--border)">Aksi</th></tr></thead>
+      <tbody id="produkRows"></tbody>
+    </table>
+
+    <!-- Metode Pembayaran & Summary -->
+    <div style="display:grid;grid-template-columns:1fr 260px;gap:2rem;align-items:start">
+      <div>
+        <div style="font-size:15px;font-weight:600;color:var(--text);margin-bottom:10px">Metode Pembayaran</div>
+        <div class="metode-list">
+          <!-- E-Wallet -->
+          <div class="metode-item active" id="m-ewallet" onclick="toggleMetode('ewallet')">
+            <div class="metode-header">
+              <svg viewBox="0 0 24 24"><path d="M21 18v1c0 1.1-.9 2-2 2H5c-1.11 0-2-.9-2-2V5c0-1.1.89-2 2-2h14c1.1 0 2 .9 2 2v1h-9c-1.11 0-2 .9-2 2v8c0 1.1.89 2 2 2h9zm-9-2h10V8H12v8zm4-2.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg>
+              <div><div style="font-size:14px;font-weight:600">E-Wallet</div><div style="font-size:12px;color:var(--text-muted)">Gopay, Dana, OVO, LinkAja</div></div>
+              <svg class="arrow" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
+            </div>
+            <div class="metode-dropdown">
+              <div class="metode-sub selected" onclick="selectSub(this,'Gopay')"><img src="../../assets/img/pembayaran/gopay.png" alt="Gopay" style="width:28px;height:28px;border-radius:50%;object-fit:cover" /><span>Gopay</span></div>
+              <div class="metode-sub" onclick="selectSub(this,'Dana')"><img src="../../assets/img/pembayaran/dana.jpg" alt="Dana" style="width:28px;height:28px;border-radius:50%;object-fit:cover" /><span>Dana</span></div>
+              <div class="metode-sub" onclick="selectSub(this,'OVO')"><img src="../../assets/img/pembayaran/ovo.png" alt="OVO" style="width:28px;height:28px;border-radius:50%;object-fit:cover" /><span>OVO</span></div>
+              <div class="metode-sub" onclick="selectSub(this,'LinkAja')"><img src="../../assets/img/pembayaran/linkaja.png" alt="LinkAja" style="width:28px;height:28px;border-radius:50%;object-fit:cover" /><span>LinkAja</span></div>
+            </div>
+          </div>
+          <!-- QRIS -->
+          <div class="metode-item" id="m-qris" onclick="toggleMetode('qris')">
+            <div class="metode-header">
+              <svg viewBox="0 0 24 24"><path d="M3 11h8V3H3v8zm2-6h4v4H5V5zM3 21h8v-8H3v8zm2-6h4v4H5v-4zm8-12v8h8V3h-8zm6 6h-4V5h4v4zm-6 6h2v2h-2zm2 2h2v2h-2zm2-2h2v2h-2z"/></svg>
+              <div><div style="font-size:14px;font-weight:600">QRIS</div><div style="font-size:12px;color:var(--text-muted)">Scan QR untuk bayar</div></div>
+              <svg class="arrow" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
+            </div>
+          </div>
+          <!-- COD -->
+          <div class="metode-item" id="m-cod" onclick="toggleMetode('cod')">
+            <div class="metode-header">
+              <svg viewBox="0 0 24 24"><path d="M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21c-.07-1.72-1.12-3.3-3.21-3.81V3h-3v2.16c-1.94.42-3.5 1.68-3.5 3.61 0 2.31 1.91 3.46 4.7 4.13 2.5.6 3 1.48 3 2.41 0 .69-.49 1.79-2.7 1.79-2.06 0-2.87-.92-2.98-2.1h-2.2c.12 2.19 1.76 3.42 3.68 3.83V21h3v-2.15c1.95-.37 3.5-1.5 3.5-3.55 0-2.84-2.43-3.81-4.7-4.4z"/></svg>
+              <div><div style="font-size:14px;font-weight:600">Bayar di tempat</div><div style="font-size:12px;color:var(--text-muted)">Cash on Delivery</div></div>
+              <svg class="arrow" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="pembayaran-summary">
+          <div class="pembayaran-total-row"><span>Subtotal Produk</span><span id="sumSub">Rp 0</span></div>
+          <div class="pembayaran-total-row"><span>Biaya Pengiriman</span><span id="sumOngkir">Rp 0</span></div>
+          <div class="pembayaran-total-row grand"><span>Total</span><span id="sumTotal">Rp 0</span></div>
+        </div>
+        <button class="btn btn-primary btn-block btn-lg" style="margin-top:1rem" onclick="buatPesanan()">Buat Pesanan</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="../../assets/js/mock-data.js"></script>
+<script src="../../assets/js/main.js"></script>
+<script src="../../assets/js/cart.js"></script>
+<script>
+if (!DATA.isLoggedIn) window.location.href='../../auth/login.html';
+
+let selectedMetode = 'Gopay';
+let alamatSaved = false;
+
+// Render produk
+const checked = DATA.keranjang.filter(i=>i.checked);
+document.getElementById('produkRows').innerHTML = checked.map(i=>`
+  <tr>
+    <td style="padding:12px">
+      <div style="display:flex;gap:10px;align-items:center">
+        <img src="../../assets/img/produk/${i.gambar || 'poster1.png'}" alt="${i.nama}" style="width:44px;height:44px;object-fit:cover;border-radius:6px;flex-shrink:0;border:1px solid var(--border)" />
+        <div><div style="font-size:14px;font-weight:600">${i.nama}</div><div style="font-size:12px;color:var(--text-muted)">Warna: ${i.warna}, Ukuran: ${i.ukuran}</div></div>
+      </div>
+    </td>
+    <td style="padding:12px;font-size:14px">${rupiah(i.harga)}</td>
+    <td style="padding:12px;font-size:14px;text-align:center">${i.qty}</td>
+    <td style="padding:12px;font-size:14px;font-weight:600;color:var(--crimson)">${rupiah(i.harga*i.qty)}</td>
+    <td style="padding:12px"><button onclick="removeFromCart(${i.id});location.reload()" style="background:none;border:none;cursor:pointer;color:var(--text-muted)"><svg viewBox="0 0 24 24" style="width:18px;height:18px;fill:currentColor"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg></button></td>
+  </tr>`).join('');
+
+// Summary
+const sub = checked.reduce((a,i)=>a+i.harga*i.qty,0);
+document.getElementById('sumSub').textContent = rupiah(sub);
+document.getElementById('sumOngkir').textContent = rupiah(sub>0?2000:0);
+document.getElementById('sumTotal').textContent = rupiah(sub>0?sub+2000:0);
+
+function toggleMetode(id) {
+  ['ewallet','qris','cod'].forEach(m => document.getElementById('m-'+m).classList.toggle('active', m===id));
+}
+function selectSub(el, m) {
+  el.closest('.metode-dropdown').querySelectorAll('.metode-sub').forEach(s=>s.classList.remove('selected'));
+  el.classList.add('selected');
+  selectedMetode = m;
+}
+
+function openModal() { document.getElementById('modalAlamat').classList.add('open'); }
+function closeModal() { document.getElementById('modalAlamat').classList.remove('open'); }
+function saveAlamat() {
+  const nama = document.getElementById('aNama').value;
+  const telp = document.getElementById('aTelp').value;
+  const alamat = document.getElementById('aAlamat').value;
+  const kota = document.getElementById('aKota').value;
+  const prov = document.getElementById('aProvinsi').value;
+  if (!nama||!telp||!alamat) { showToast('Mohon isi semua kolom.','error'); return; }
+  DATA.alamatUser = {nama,telp,alamat,kota,prov};
+  const row = document.getElementById('alamatRow');
+  row.classList.add('filled');
+  row.onclick = openModal;
+  document.getElementById('alamatText').innerHTML = `<div style="font-weight:600;font-size:14px">${nama} (${telp})</div><div style="font-size:13px;color:var(--text-muted);margin-top:2px">${alamat}, ${kota}, ${prov}, Indonesia</div>`;
+  alamatSaved = true;
+  closeModal();
+  showToast('Alamat berhasil disimpan!','success');
+}
+
+function buatPesanan() {
+  if (!alamatSaved) { showToast('Tambahkan alamat pengiriman terlebih dahulu.','error'); return; }
+  // Simulate creating order
+  const newOrder = {
+    id: 'ORD-2025-'+(Math.floor(Math.random()*900)+100),
+    pelanggan: DATA.currentUser?.nama||'User',
+    tanggal: new Date().toLocaleDateString('id-ID'),
+    total: sub+2000,
+    statusBayar: 'Lunas',
+    statusPesanan: 'Dikemas',
+    metodeBayar: selectedMetode,
+    items: checked,
+    subtotal: sub,
+    ongkir: 2000,
+    potongan: 0,
+  };
+  DATA.transaksiList.unshift(newOrder);
+  DATA.keranjang = DATA.keranjang.filter(i=>!i.checked);
+  window.location.href = 'sukses.html';
+}
+</script>
+</body>
+</html>
